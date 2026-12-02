@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171313">
+<title>Ganjediii.exe — Birthday Chaos</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Permanent+Marker&family=DM+Mono:wght@400;500&family=Inter:wght@400;600;800;900&display=swap');
+:root{--ink:#171313;--paper:#f4ead9;--red:#ff3b30;--acid:#d7ff36;--pink:#ff78ad;--muted:#b9aa9a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:Inter,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
+a,button{font:inherit}
+.wrap{width:min(850px,92%);margin:auto}
+.screen{min-height:100svh;display:grid;place-items:center;padding:34px 0}
+.panel{position:relative;width:100%;background:var(--paper);color:var(--ink);padding:clamp(25px,6vw,60px);border:3px solid var(--ink);box-shadow:9px 9px 0 var(--red),15px 15px 0 var(--acid);transform:rotate(-.6deg)}
+.panel:after{content:"★";position:absolute;right:20px;top:14px;font-size:28px;color:var(--red);transform:rotate(12deg)}
+.eyebrow{font:500 11px 'DM Mono',monospace;letter-spacing:.18em;text-transform:uppercase}
+h1{font:clamp(64px,15vw,126px)/.82 'Bebas Neue',Impact,sans-serif;text-transform:uppercase;letter-spacing:-.02em;margin:20px 0}
+h1 .red{color:var(--red);text-shadow:4px 4px 0 var(--ink)}
+h2{font:clamp(38px,9vw,68px)/.9 'Bebas Neue',Impact,sans-serif;text-transform:uppercase;margin:8px 0 18px}
+p{font-size:17px;line-height:1.75}
+.small{font:12px/1.6 'DM Mono',monospace;color:#65594e}
+.tag{display:inline-block;background:var(--acid);color:var(--ink);padding:7px 11px;font:700 11px 'DM Mono',monospace;transform:rotate(-2deg)}
+button{border:2px solid var(--ink);background:var(--red);color:white;padding:14px 20px;box-shadow:4px 4px 0 var(--ink);cursor:pointer;font:900 13px 'DM Mono',monospace;text-transform:uppercase;transition:.15s}
+button:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+input{width:150px;padding:13px;border:2px solid var(--ink);background:white;color:var(--ink);font:20px 'DM Mono',monospace;text-align:center;letter-spacing:.2em;margin:12px}
+.hidden{display:none!important}
+#toast{min-height:22px;color:#b51e1a;font:12px 'DM Mono',monospace}
+.hero{min-height:82svh}
+.hero .panel{background:var(--red);color:white;box-shadow:9px 9px 0 var(--acid),15px 15px 0 var(--paper);transform:rotate(1deg);overflow:hidden}
+.hero .panel:after{content:"BIRTHDAY CHAOS";font:12px 'DM Mono',monospace;letter-spacing:.1em;color:var(--ink);background:var(--acid);padding:7px 10px;right:14px;top:14px}
+.hero h1{font-size:clamp(72px,18vw,155px);margin:28px 0 12px}
+.hero h1 .red{color:var(--acid);text-shadow:5px 5px 0 var(--ink)}
+.hero p{max-width:560px}
+.hero button{background:var(--acid);color:var(--ink)}
+.content{padding:15px 0 70px}
+.section{margin:28px 0;padding:clamp(22px,5vw,42px);background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:7px 7px 0 var(--red);position:relative}
+.section:nth-child(even){background:#e8d9c3;transform:rotate(.35deg);box-shadow:7px 7px 0 var(--acid)}
+.section .eyebrow{color:#9b241e}
+.section p{font-size:17px}
+.sticker{display:inline-block;font:18px 'Permanent Marker',cursive;color:var(--red);transform:rotate(-5deg);margin:8px 0}
+.memory-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:22px}
+.memory{min-height:130px;background:var(--ink);color:var(--paper);padding:17px;display:flex;flex-direction:column;justify-content:space-between;border:2px dashed var(--red);transform:rotate(-1deg)}
+.memory:nth-child(even){transform:rotate(1.5deg);background:var(--red);color:white}
+.memory span{font:11px 'DM Mono',monospace;color:var(--acid);letter-spacing:.1em}
+.memory b{font:22px 'Permanent Marker',cursive;font-weight:400}
+.letter{background:#fff8ec;color:#211b18;padding:clamp(20px,5vw,34px);border:2px dashed #a93b2d;box-shadow:inset 0 0 0 7px #fff8ec,inset 0 0 0 9px #e2cbb0;white-space:pre-line;font:16px/1.85 Georgia,serif}
+.letter p{font:16px/1.85 Georgia,serif}
+.rule{height:3px;background:repeating-linear-gradient(90deg,var(--red) 0 12px,transparent 12px 19px);margin:24px 0}
+.note{font:italic 18px Georgia,serif}
+details{border-top:2px solid #cbbca9;padding:16px 0}
+summary{cursor:pointer;font:23px 'Bebas Neue',sans-serif;letter-spacing:.04em}
+details p{font-size:15px}
+footer{text-align:center;padding:30px 0 50px;color:var(--muted);font:11px 'DM Mono',monospace;letter-spacing:.08em}
+#sprinkles{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.spark{position:absolute;top:-30px;font-size:22px;animation:drop 2.6s ease-in forwards}
+@keyframes drop{to{transform:translateY(110vh) rotate(650deg);opacity:.15}}
+@media(max-width:520px){.memory-grid{grid-template-columns:1fr}.panel{box-shadow:6px 6px 0 var(--red),10px 10px 0 var(--acid)}.hero .panel{box-shadow:6px 6px 0 var(--acid),10px 10px 0 var(--paper)}}
+</style>
+</head>
+<body>
+<div id="sprinkles"></div>
+<main class="wrap">
+<section class="screen" id="gate">
+ <div class="panel">
+  <span class="tag">NOT YOUR REGULAR BIRTHDAY CARD</span>
+  <div class="eyebrow" style="margin-top:28px">A highly unserious production by your favourite troublemaker</div>
+  <h1>Oi,<br><span class="red">Ganjediii!</span></h1>
+  <p>You've unlocked a tiny corner of the internet dedicated to celebrating the one and only birthday menace. 😂</p>
+  <div class="rule"></div>
+  <p class="small">ACCESS CODE: YOUR BIRTHDAY · DDMM</p>
+  <input id="code" inputmode="numeric" maxlength="4" placeholder="DDMM" aria-label="Birthday code">
+  <br><button onclick="unlock()">Break into the birthday party ↗</button>
+  <div id="toast" role="status"></div>
+  <p class="small">Warning: contains old jokes, questionable affection & 30-teeth references.</p>
+ </div>
+</section>
+<div id="surprise" class="hidden">
+ <header class="screen hero">
+  <div class="panel">
+   <div class="eyebrow">03 / 12 · THE MAIN CHARACTER'S DAY</div>
+   <h1>HAPPY<br><span class="red">BIRTHDAY</span><br>GANJEDIII!</h1>
+   <p>Another year older. Still a certified dharti no boj. Some things never change. 😂😭</p>
+   <button onclick="document.querySelector('#wish').scrollIntoView({behavior:'smooth'})">Scroll, birthday fossil ↓</button>
+   <div class="small" style="color:#fff;margin-top:25px">EST. THE DAY YOU STARTED ANNOYING THE WORLD</div>
+  </div>
+ </header>
+ <div class="content">
+  <section class="section" id="wish">
+   <div class="eyebrow">THE OFFICIAL BIRTHDAY WISH · 001</div>
+   <h2>Dear Ganjediii,</h2>
+   <p><b>Happiest Birthday, dearest Ganjediii...!!! 🎉🥳💙</b></p>
+   <p>It's not just a day for me; it's a reminder that on this very day, a <b>Dharti no Boj</b> arrived on Earth...😂😭</p>
+   <p>Jokes apart... Today's a really special day! ❤️</p>
+   <p>Remember how you always reminded me that you're 5 days older than me and demanded that I respect you as my senior? And how I never listened to you...😅🙄😂</p>
+   <p>And how can I forget those legendary jokes about your <b>30 teeth</b>? 🦷😁</p>
+   <p>Those little moments, silly fights, endless teasing and the happy bond we shared... they're not just memories. <b>E badhu toh mara biopic na suvarn aksharo ma lakhayelu chhe!</b> 😂❤️</p>
+   <p>No matter how much I tease you, those moments will always have a special place in my heart.</p>
+   <p>Keep smiling, keep shining, and please don't let that Ganjedi personality ever change! 😂💙</p>
+   <p><b>Once again, Happiest Birthday, Ganjediii! 🥳🫶</b></p>
+   <div class="sticker">signed, sealed & slightly stupid ✍️</div>
+  </section>
+  <section class="section">
+   <div class="eyebrow">THE FRIENDSHIP ARCHIVE · UNFILTERED</div>
+   <h2>Certified golden moments</h2>
+   <p>Some memories deserve their own wall of fame. No context required. 😂</p>
+   <div class="memory-grid">
+    <div class="memory"><span>EXHIBIT A</span><b>5 divas tara karta moti 6u.</b><small>Respect still pending... 😭</small></div>
+    <div class="memory"><span>EXHIBIT B</span><b>The 30 teeth saga.</b><small>A dental legend. 🦷</small></div>
+    <div class="memory"><span>EXHIBIT C</span><b>Silly fights and nokzok.</b><small>Professional nonsense department.</small></div>
+    <div class="memory"><span>EXHIBIT D</span><b>Ganja foonk ke betha hoo...</b><small>Biopic material. Obviously. 🎬</small></div>
+   </div>
+  </section>
+  <section class="section">
+   <div class="eyebrow">A LITTLE REAL TALK · NO JOKES FOR A MOMENT</div>
+   <h2>Something I mean.</h2>
+   <p>We haven't talked for a while, and I know I made mistakes. I'm genuinely sorry for my part in the distance between us. I won't use your birthday to make excuses or ask you to make everything okay straight away.</p>
+   <p>I just want you to know that our friendship and all those silly, happy memories still mean a lot to me. I miss that bond. If and whenever you're comfortable, I'd be grateful for a chance to listen, understand, and rebuild things slowly — with actions, not just words.</p>
+   <p class="note">No pressure to reply or forgive today. Today is your day. I just hope it makes you really, really happy. 💙</p>
+  </section>
+  <section class="section">
+   <div class="eyebrow">BONUS LEVEL · UNLOCKED</div>
+   <h2>One final birthday order.</h2>
+   <details>
+    <summary>01 — Keep being your chaotic self</summary>
+    <p>Because the world has enough normal people. We need your premium-grade nonsense. 😂</p>
+   </details>
+   <details>
+    <summary>02 — Eat cake. No sharing calculations.</summary>
+    <p>Today calories don't count. This is an official, completely unverified birthday rule. 🎂</p>
+   </details>
+   <details>
+    <summary>03 — Have the happiest year</summary>
+    <p>May you get more reasons to laugh, more dreams coming true, and people who make you feel loved and valued.</p>
+   </details>
+   <div class="rule"></div>
+   <div style="text-align:center">
+    <div class="sticker">THE END? NAH. PARTY TIME.</div><br>
+    <button onclick="celebrate()">MAKE SOME BIRTHDAY NOISE ✦</button>
+    <p id="finalMsg" class="small"></p>
+   </div>
+  </section>
+ </div>
+ <footer>MADE WITH AFFECTION, BAD JOKES & ZERO RESPECT FOR THE 5-DAY SENIORITY RULE.<br>GANJEDIII FOREVER. ✦</footer>
+</div>
+</main>
+<script>
+const validCodes=['0312','1203'];
+function unlock(){const v=document.getElementById('code').value.replace(/\D/g,'');if(validCodes.includes(v)){document.getElementById('gate').classList.add('hidden');document.getElementById('surprise').classList.remove('hidden');window.scrollTo(0,0)}else{document.getElementById('toast').textContent='Wrong code, bestie. Hint: birthday in DDMM format. 😂'}}
+document.getElementById('code').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+function celebrate(){const box=document.getElementById('sprinkles');const symbols=['✦','★','♥','🎉Ganjediii','🥳Happiest Birthday 🎂','🦷','💥'];for(let i=0;i<65;i++){const el=document.createElement('span');el.className='spark';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];el.style.left=Math.random()*100+'vw';el.style.animationDelay=Math.random()*.9+'s';el.style.color=['#ff3b30','#d7ff36','#ff78ad','#f4ead9'][i%4];box.appendChild(el);setTimeout(()=>el.remove(),3600)}document.getElementById('finalMsg').textContent='BIRTHDAY CHAOS ACTIVATED. HAVE THE BEST DAY, GANJEDIII!!! 💥🥳'}
+</script>
+</body>
+</html>
